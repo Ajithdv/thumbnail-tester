@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thumbnail CTR Tester | Ajith.Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-[#0f0f0f] dark:text-white">
+  <header class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-[#0f0f0f]/80">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-violet-500">Ajith.Studio Lab</p>
+        <h1 class="text-lg font-bold">Thumbnail &amp; Feed CTR Previewer</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="theme-btn" type="button" class="rounded-full border border-slate-300 px-3.5 py-1.5 font-mono text-xs dark:border-white/20">Toggle Light/Dark</button>
+        <a href="https://ajithdv.github.io/portfolio/" class="rounded-full border border-slate-300 px-4 py-1.5 font-mono text-xs dark:border-white/15">Portfolio &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-8">
+    <!-- Controls -->
+    <section class="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 md:grid-cols-3 dark:border-white/10 dark:bg-white/[0.04]">
+      <div>
+        <label class="block font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Upload Thumbnail (16:9)</label>
+        <input id="thumb-in" type="file" accept="image/*" class="mt-2 block w-full cursor-pointer rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-white/15 dark:bg-black/40" />
+      </div>
+      <div>
+        <label for="title-in" class="block font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Video Title</label>
+        <input id="title-in" type="text" value="How I Grew Brand Reach by 60% With Short-Form Editing" class="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-white/15 dark:bg-black/40" />
+      </div>
+      <div>
+        <label for="channel-in" class="block font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Channel Name</label>
+        <input id="channel-in" type="text" value="Ajith.Studio" class="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-white/15 dark:bg-black/40" />
+      </div>
+    </section>
+
+    <!-- Desktop Feed Comparison -->
+    <section>
+      <h2 class="mb-4 font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">Desktop Home Feed Comparison</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Competing Card 1 -->
+        <article class="space-y-3 opacity-80">
+          <div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-emerald-700 to-teal-950 p-4 text-center text-white">
+            <span class="text-xl font-black uppercase">5 Editing Mistakes</span>
+            <span class="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px]">08:14</span>
+          </div>
+          <div class="flex gap-3">
+            <div class="h-9 w-9 shrink-0 rounded-full bg-emerald-500"></div>
+            <div>
+              <h3 class="line-clamp-2 text-sm font-semibold">5 Editing Mistakes Killing Your Retention</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Creator Lab · 142K views · 2 days ago</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- USER THUMBNAIL -->
+        <article class="space-y-3 rounded-2xl ring-2 ring-violet-500 ring-offset-4 ring-offset-slate-50 dark:ring-offset-[#0f0f0f]">
+          <div class="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-br from-violet-700 via-slate-900 to-rose-700">
+            <img id="thumb-desktop" alt="Your uploaded thumbnail" class="hidden h-full w-full object-cover" />
+            <div id="thumb-placeholder" class="flex h-full items-center justify-center p-4 text-center text-white">
+              <span class="text-2xl font-black uppercase tracking-tight">YOUR THUMBNAIL<br><span class="text-violet-300">HERE</span></span>
+            </div>
+            <span class="absolute bottom-2 right-2 rounded bg-black/85 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">04:32</span>
+          </div>
+          <div class="flex gap-3">
+            <div class="h-9 w-9 shrink-0 rounded-full bg-violet-600"></div>
+            <div>
+              <h3 id="title-desktop" class="line-clamp-2 text-sm font-semibold">How I Grew Brand Reach by 60% With Short-Form Editing</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400"><span id="channel-desktop">Ajith.Studio</span> · 18K views · 4 hours ago</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Competing Card 2 -->
+        <article class="space-y-3 opacity-80">
+          <div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-amber-600 to-red-900 p-4 text-center text-white">
+            <span class="text-xl font-black uppercase">Color Grade Fast</span>
+            <span class="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px]">12:40</span>
+          </div>
+          <div class="flex gap-3">
+            <div class="h-9 w-9 shrink-0 rounded-full bg-amber-500"></div>
+            <div>
+              <h3 class="line-clamp-2 text-sm font-semibold">Cinematic Color Grading Workflow in 10 Minutes</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Post Pro · 89K views · 1 week ago</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tiny Mobile Feed Readability Check -->
+    <section>
+      <h2 class="mb-4 font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">Tiny Mobile Feed Readability Check (160px wide)</h2>
+      <div class="flex flex-wrap items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
+        <div class="relative aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-violet-700 via-slate-900 to-rose-700">
+          <img id="thumb-mobile" alt="Mobile thumbnail preview" class="hidden h-full w-full object-cover" />
+          <div id="thumb-placeholder-m" class="flex h-full items-center justify-center p-2 text-center text-[11px] font-black text-white">YOUR THUMBNAIL</div>
+        </div>
+        <div class="max-w-xs">
+          <h3 id="title-mobile" class="line-clamp-2 text-sm font-semibold">How I Grew Brand Reach by 60% With Short-Form Editing</h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400"><span id="channel-mobile">Ajith.Studio</span> · Check if text is readable at this size.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const thumbIn = document.getElementById('thumb-in');
+    const titleIn = document.getElementById('title-in');
+    const channelIn = document.getElementById('channel-in');
+
+    thumbIn.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      ['thumb-desktop', 'thumb-mobile'].forEach((id) => {
+        const img = document.getElementById(id);
+        img.src = url;
+        img.classList.remove('hidden');
+      });
+      document.getElementById('thumb-placeholder').classList.add('hidden');
+      document.getElementById('thumb-placeholder-m').classList.add('hidden');
+    });
+
+    titleIn.addEventListener('input', () => {
+      document.getElementById('title-desktop').textContent = titleIn.value;
+      document.getElementById('title-mobile').textContent = titleIn.value;
+    });
+
+    channelIn.addEventListener('input', () => {
+      document.getElementById('channel-desktop').textContent = channelIn.value;
+      document.getElementById('channel-mobile').textContent = channelIn.value;
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
